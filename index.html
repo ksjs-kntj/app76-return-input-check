@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>app76-return-input-check</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    input, button { padding: 10px; font-size: 16px; margin-top: 10px; }
+    p { margin-top: 20px; font-size: 18px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>app76-return-input-check</h1>
+  <p>入力が空なら⚠️エラー、入力があれば加工して表示する練習です</p>
+
+  <input id="textInput" type="text" placeholder="文字を入力してください" />
+  <button id="btn">加工して表示</button>
+  <p id="result">ここに表示されます</p>
+
+  <script>
+    // ==================================================
+    // app76-return-input-check / script
+    // 目的：入力が空のときは⚠️を出す、文字があれば加工して表示
+    // ==================================================
+
+    /*---- DOM参照 ---------------------------*/
+    const textInputEl = document.getElementById('textInput');
+    const btnEl = document.getElementById('btn');
+    const resultEl = document.getElementById('result');
+
+    /*---- 関数定義（加工レシピ） ---------------------------*/
+    // TODO: 引数を受け取り「💡◯◯💡」に加工して出荷する関数を作る
+    const recipeFunc = (recipeValue) => {
+      const emojiValue = `💡${recipeValue}💡`;
+      return emojiValue;
+    };
+
+    /*---- メイン処理 ---------------------------*/
+    const mainFunc = () => {
+      // TODO: 入力値を取得
+      const inputTextValue = textInputEl.value;
+
+      // TODO: if 文で「空かどうか」を判定
+      // const emptyFlag = '';
+      if (inputTextValue === '') {
+        // TODO: 空なら「⚠️ 入力してください」を表示
+        resultEl.textContent = "⚠️ 入力してください";
+      } else {
+        // TODO: 文字があれば関数を呼んで戻り値を受け取り表示する
+        // 材料をレシピに渡して加工
+        const complateValue = recipeFunc(inputTextValue);
+        // 出荷された完成品をディスプレイに並べる
+        resultEl.textContent = complateValue;
+      }
+    };
+
+    /*---- イベント登録 ---------------------------*/
+    // TODO: ボタンが押されたら mainFunc を実行する
+    btnEl.addEventListener('click', () => {
+      mainFunc();
+    });
+  </script>
+</body>
+</html>
